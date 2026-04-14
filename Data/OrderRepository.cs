@@ -3,11 +3,14 @@ using LegacyOrderService.Models;
 
 namespace LegacyOrderService.Data
 {
-    public class OrderRepository
+    public class OrderRepository: IOrderRepository
     {
-        private string _connectionString = $"Data Source={Path.Combine(AppContext.BaseDirectory, "orders.db")}";
+        private readonly string _connectionString = $"Data Source={Path.Combine(AppContext.BaseDirectory, "orders.db")}";
 
+        public void InitializeDatabase()
+        {
 
+        }
         public void Save(Order order)
         {
             using var connection = new SqliteConnection(_connectionString);
