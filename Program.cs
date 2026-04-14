@@ -10,10 +10,10 @@ namespace LegacyOrderService
             Console.WriteLine("Welcome to Order Processor!");
 
             string name = GetRequiredInput("Enter customer name:");
-            string product = GetRequiredInput("Enter product name:");
 
             var productRepo = new ProductRepository();
-            decimal price = productRepo.GetPrice(product);
+
+            var (product, price) = GetProductWithPrice(productRepo);
 
             int qty = GetPositiveInteger("Enter quantity:");
 
@@ -72,6 +72,25 @@ namespace LegacyOrderService
                 }
 
                 Console.WriteLine("Error: Please enter a valid positive number.");
+            }
+        }
+
+        static (string product, decimal price) GetProductWithPrice(ProductRepository repo)
+        {
+            while (true)
+            {
+                string product = GetRequiredInput("Enter product name:");
+                try
+                {
+                    decimal price = repo.GetPrice(product);
+                    return (product, price);
+                }
+                catch (KeyNotFoundException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                    Console.WriteLine("Please try again.\n");
+                }
+
             }
         }
     }

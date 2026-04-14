@@ -1,13 +1,8 @@
-﻿// Data/ProductRepository.cs
-using System;
-using System.Collections.Generic;
-using System.Threading;
-
-namespace LegacyOrderService.Data
+﻿namespace LegacyOrderService.Data
 {
     public class ProductRepository
     {
-        private readonly Dictionary<string, decimal> _productPrices = new()
+        private readonly Dictionary<string, decimal> _productPrices = new(StringComparer.OrdinalIgnoreCase)
         {
             ["Widget"] = 12.99m,
             ["Gadget"] = 15.49m,
@@ -22,7 +17,7 @@ namespace LegacyOrderService.Data
             if (_productPrices.TryGetValue(productName, out var price))
                 return price;
 
-            throw new Exception("Product not found");
+            throw new KeyNotFoundException($"Product '{productName}' not found. Available products: {string.Join(", ", _productPrices.Keys)}");
         }
     }
 }
