@@ -3,9 +3,15 @@ namespace LegacyOrderService.Models
     public class Order
     {
         public int Id { get; set; }
-        public string CustomerName { get; set; } = string.Empty;
-        public string ProductName { get; set; } = string.Empty;
-        public int Quantity { get; set; }
-        public decimal Price { get; set; }
+        public required string CustomerName { get; init; }
+        public required string ProductName { get; init; }
+        public int Quantity { get; init; }
+        public decimal Price { get; init; }
+
+        public decimal Total => Quantity * Price;
+
+        // Timestamps for audit trail
+        public DateTime CreatedAt { get; init; } = DateTime.UtcNow;
+        public DateTime? UpdatedAt { get; init; }
     }
 }
