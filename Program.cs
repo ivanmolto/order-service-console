@@ -1,5 +1,7 @@
+using Microsoft.Extensions.DependencyInjection;
 using LegacyOrderService.Models;
 using LegacyOrderService.Data;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LegacyOrderService
 {
@@ -7,14 +9,23 @@ namespace LegacyOrderService
     {
         static void Main()
         {
+            // Configure dependency injection
+            var services = new ServiceCollection();
+            services.AddSingleton<IProductRepository, ProductRepository>();
+            services.AddSingleton<IOrderRepository, OrderRepository>();
+            using var serviceProvider = services.BuildServiceProvider();
+
+            // Resolve dependencies
+            var productRepo = serviceProvider.GetRequiredService<IProductRepository>();
+            var orderRepo = serviceProvider.GetRequiredService<IOrderRepository>();
+
+            // Initialize database (creates schema if not exists)
+            orderRepo.InitializeDatabase();
+
             Console.WriteLine("Welcome to Order Processor!");
 
             string name = GetRequiredInput("Enter customer name:");
-
-            var productRepo = new ProductRepository();
-
             var (product, price) = GetProductWithPrice(productRepo);
-
             int qty = GetPositiveInteger("Enter quantity:");
 
             Console.WriteLine("Processing order...");
@@ -26,16 +37,15 @@ namespace LegacyOrderService
                 Quantity = qty,
                 Price = price
             };
-            
-            Console.WriteLine("\n--- Order Summary ---");
+
+            Console.WriteLine("Order complete!");
             Console.WriteLine("Customer: " + order.CustomerName);
             Console.WriteLine("Product: " + order.ProductName);
             Console.WriteLine("Quantity: " + order.Quantity);
             Console.WriteLine("Total: $" + order.Total);
 
-            Console.WriteLine("\nSaving order to database...");
-            var repo = new OrderRepository();
-            repo.Save(order);
+            Console.WriteLine("Saving order to database...");
+            orderRepo.Save(order);
             Console.WriteLine("Done.");
         }
 
@@ -73,7 +83,7 @@ namespace LegacyOrderService
             }
         }
 
-        static (string product, decimal price) GetProductWithPrice(ProductRepository repo)
+        static (string product, decimal price) GetProductWithPrice(IProductRepository repo)
         {
             while (true)
             {
