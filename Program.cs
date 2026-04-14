@@ -8,17 +8,14 @@ namespace LegacyOrderService
         static void Main()
         {
             Console.WriteLine("Welcome to Order Processor!");
-            Console.WriteLine("Enter customer name:");
-            string name = Console.ReadLine() ?? string.Empty;
 
-            Console.WriteLine("Enter product name:");
-            string product = Console.ReadLine() ?? string.Empty;
+            string name = GetRequiredInput("Enter customer name:");
+            string product = GetRequiredInput("Enter product name:");
+
             var productRepo = new ProductRepository();
-            double price = productRepo.GetPrice(product);
+            decimal price = productRepo.GetPrice(product);
 
-
-            Console.WriteLine("Enter quantity:");
-            int qty = Convert.ToInt32(Console.ReadLine());
+            int qty = GetPositiveInteger("Enter quantity:");
 
             Console.WriteLine("Processing order...");
 
@@ -30,18 +27,52 @@ namespace LegacyOrderService
                 Price = price
             };
 
-            double total = order.Quantity * order.Price;
+            decimal total = order.Quantity * order.Price;
 
-            Console.WriteLine("Order complete!");
+            Console.WriteLine("\n--- Order Summary ---");
             Console.WriteLine("Customer: " + order.CustomerName);
             Console.WriteLine("Product: " + order.ProductName);
             Console.WriteLine("Quantity: " + order.Quantity);
             Console.WriteLine("Total: $" + total);
 
-            Console.WriteLine("Saving order to database...");
+            Console.WriteLine("\nSaving order to database...");
             var repo = new OrderRepository();
             repo.Save(order);
             Console.WriteLine("Done.");
+        }
+
+        // --- Helper Methods ---
+
+        static string GetRequiredInput(string prompt)
+        {
+            while (true)
+            {
+                Console.WriteLine(prompt);
+                string? input = Console.ReadLine();
+
+                if (!string.IsNullOrWhiteSpace(input))
+                {
+                    return input.Trim();
+                }
+
+                Console.WriteLine("Error: Input cannot be empty. Please try again.");
+            }
+        }
+
+        static int GetPositiveInteger(string prompt)
+        {
+            while (true)
+            {
+                Console.WriteLine(prompt);
+                string? input = Console.ReadLine();
+
+                if (int.TryParse(input, out int value) && value > 0)
+                {
+                    return value;
+                }
+
+                Console.WriteLine("Error: Please enter a valid positive number.");
+            }
         }
     }
 }
