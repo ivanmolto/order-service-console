@@ -17,7 +17,7 @@
             if (_productPrices.TryGetValue(productName, out var price))
                 return price;
 
-            throw new Exception("Product not found");
+            throw new KeyNotFoundException($"Product '{productName}' not found. Available products: {string.Join(", ", _productPrices.Keys)}");
         }
     }
 }
