@@ -48,6 +48,6 @@ CodeCoverage/
 ## SQLite Databases
 ## ----------------------------------------------------------------------
 # Local databases only – auto-generated
-# *.db
+*.db
 *.db-shm
 *.db-wal

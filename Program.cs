@@ -1,7 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using LegacyOrderService.Models;
 using LegacyOrderService.Data;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace LegacyOrderService
 {
