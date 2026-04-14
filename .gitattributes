@@ -1,0 +1,43 @@
+# Set default behavior to automatically normalize line endings.
+* text=auto
+
+# ----------------------------------------------------------------------
+# Code Files (C# specific diffing)
+# ----------------------------------------------------------------------
+*.cs text eol=lf diff=csharp
+*.csproj text eol=lf
+*.json text eol=lf
+
+# ----------------------------------------------------------------------
+# Scripts (OS specific line endings)
+# ----------------------------------------------------------------------
+# Ensure bash scripts always use LF (Mac/Linux style)
+*.sh text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+
+# PowerShell on Windows
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+
+# Ensure Windows batch files always use CRLF (Windows style)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# ----------------------------------------------------------------------
+# Visual Studio / Windows specifics
+# ----------------------------------------------------------------------
+# Solution files should usually remain CRLF for older Visual Studio compatibility
+*.sln text eol=crlf
+
+# ----------------------------------------------------------------------
+# Binary Files (CRITICAL: Do not modify line endings!)
+# ----------------------------------------------------------------------
+*.db binary
+*.dll binary
+*.exe binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.zip binary
+*.pdf binary

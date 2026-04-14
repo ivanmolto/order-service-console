@@ -1,0 +1,28 @@
+# Top-most EditorConfig file
+root = true
+
+# ----------------------------------------------------------------------
+# All files
+# ----------------------------------------------------------------------
+[*]
+end_of_line = lf
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# ----------------------------------------------------------------------
+# Specific File Overrides
+# ----------------------------------------------------------------------
+# JSON Files (like appsettings.json) standard is 2 spaces
+[*.json]
+indent_size = 2
+
+# Windows scripts
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# Visual Studio Solution
+[*.sln]
+end_of_line = crlf
