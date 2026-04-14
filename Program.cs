@@ -26,14 +26,12 @@ namespace LegacyOrderService
                 Quantity = qty,
                 Price = price
             };
-
-            decimal total = order.Quantity * order.Price;
-
+            
             Console.WriteLine("\n--- Order Summary ---");
             Console.WriteLine("Customer: " + order.CustomerName);
             Console.WriteLine("Product: " + order.ProductName);
             Console.WriteLine("Quantity: " + order.Quantity);
-            Console.WriteLine("Total: $" + total);
+            Console.WriteLine("Total: $" + order.Total);
 
             Console.WriteLine("\nSaving order to database...");
             var repo = new OrderRepository();
