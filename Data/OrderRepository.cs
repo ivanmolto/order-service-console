@@ -44,7 +44,7 @@ namespace LegacyOrderService.Data
             command.ExecuteNonQuery();
 
         }
-        public void Save(Order order)
+        public async Task SaveAsync(Order order, CancellationToken cancellationToken = default)
         {
             // Convert decimal to cents (INTEGER) for precise storage
             int priceInCents = (int)Math.Round(order.Price * 100, MidpointRounding.AwayFromZero);
@@ -52,7 +52,7 @@ namespace LegacyOrderService.Data
             string createdAtIso8601 = order.CreatedAt.ToString("O"); // ISO 8601 format
 
             using var connection = new SqliteConnection(_connectionString);
-            connection.Open();
+            await connection.OpenAsync(cancellationToken);
 
             using var command = connection.CreateCommand();
             command.CommandText = @"
@@ -66,7 +66,7 @@ namespace LegacyOrderService.Data
             command.Parameters.AddWithValue("@TotalInCents", totalInCents);
             command.Parameters.AddWithValue("@CreatedAt", createdAtIso8601);
 
-            command.ExecuteNonQuery();
+            await command.ExecuteNonQueryAsync(cancellationToken);
         }
     }
 }

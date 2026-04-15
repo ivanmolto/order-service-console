@@ -8,7 +8,7 @@ namespace LegacyOrderService
 {
     static class Program
     {
-        static void Main()
+        static async Task Main()
         {
             // Build configuration
             var configuration = new ConfigurationBuilder()
@@ -25,7 +25,7 @@ namespace LegacyOrderService
 
             services.AddSingleton<IProductRepository, ProductRepository>();
             services.AddSingleton<IOrderRepository, OrderRepository>();
-            using var serviceProvider = services.BuildServiceProvider();
+            await using var serviceProvider = services.BuildServiceProvider();
 
             // Resolve dependencies
             var productRepo = serviceProvider.GetRequiredService<IProductRepository>();
@@ -57,7 +57,7 @@ namespace LegacyOrderService
             Console.WriteLine("Total: $" + order.Total);
 
             Console.WriteLine("Saving order to database...");
-            orderRepo.Save(order);
+            await orderRepo.SaveAsync(order);
             Console.WriteLine("Done.");
         }
 
