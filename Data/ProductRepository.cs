@@ -1,13 +1,18 @@
-﻿namespace LegacyOrderService.Data
+﻿using Microsoft.Extensions.Options;
+using LegacyOrderService.Configuration;
+
+namespace LegacyOrderService.Data
 {
     public class ProductRepository: IProductRepository
     {
-        private readonly Dictionary<string, decimal> _productPrices = new(StringComparer.OrdinalIgnoreCase)
+        private readonly Dictionary<string, decimal> _productPrices;
+
+        public ProductRepository(IOptions<ProductCatalogSettings> settings)
         {
-            ["Widget"] = 12.99m,
-            ["Gadget"] = 15.49m,
-            ["Doohickey"] = 8.75m
-        };
+            ArgumentNullException.ThrowIfNull(settings?.Value?.Products);
+            // Ensure case-insensitive lookup
+            _productPrices = new Dictionary<string, decimal>(settings.Value.Products, StringComparer.OrdinalIgnoreCase);
+        }
 
         public decimal GetPrice(string productName)
         {

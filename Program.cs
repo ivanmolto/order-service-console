@@ -1,6 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Configuration;
 using LegacyOrderService.Models;
 using LegacyOrderService.Data;
+using LegacyOrderService.Configuration;
 
 namespace LegacyOrderService
 {
@@ -8,8 +10,19 @@ namespace LegacyOrderService
     {
         static void Main()
         {
+            // Build configuration
+            var configuration = new ConfigurationBuilder()
+                .SetBasePath(AppContext.BaseDirectory)
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .Build();
+
             // Configure dependency injection
             var services = new ServiceCollection();
+
+            // Bind configuration sections to strongly-typed options
+            services.Configure<DatabaseSettings>(configuration.GetSection(DatabaseSettings.SectionName));
+            services.Configure<ProductCatalogSettings>(configuration.GetSection(ProductCatalogSettings.SectionName));
+
             services.AddSingleton<IProductRepository, ProductRepository>();
             services.AddSingleton<IOrderRepository, OrderRepository>();
             using var serviceProvider = services.BuildServiceProvider();

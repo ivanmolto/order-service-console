@@ -1,16 +1,29 @@
 using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.Options;
 using LegacyOrderService.Models;
+using LegacyOrderService.Configuration;
 
 namespace LegacyOrderService.Data
 {
     public class OrderRepository: IOrderRepository
     {
 
-        private readonly string _connectionString = $"Data Source={Path.Combine(AppContext.BaseDirectory, "orders.db")}";
+        private readonly string _connectionString;
+
+        public OrderRepository(IOptions<DatabaseSettings> settings)
+        {
+            ArgumentNullException.ThrowIfNull(settings.Value.ConnectionString);
+            _connectionString = settings.Value.ConnectionString;
+        }
         public void InitializeDatabase()
         {
             using var connection = new SqliteConnection(_connectionString);
             connection.Open();
+
+            // Enable WAL mode using a PRAGMA command
+            using var pragmaCommand = connection.CreateCommand();
+            pragmaCommand.CommandText = "PRAGMA journal_mode = WAL;";
+            pragmaCommand.ExecuteNonQuery();
 
             using var command = connection.CreateCommand();
             command.CommandText = @"
