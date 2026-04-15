@@ -9,15 +9,15 @@ namespace LegacyOrderService.Data
 
         public ProductRepository(IOptions<ProductCatalogSettings> settings)
         {
-            ArgumentNullException.ThrowIfNull(settings?.Value?.Products);
+            ArgumentNullException.ThrowIfNull(settings.Value.Products);
             // Ensure case-insensitive lookup
             _productPrices = new Dictionary<string, decimal>(settings.Value.Products, StringComparer.OrdinalIgnoreCase);
         }
 
-        public decimal GetPrice(string productName)
+        public async Task<decimal> GetPriceAsync(string productName, CancellationToken cancellationToken = default)
         {
             // Simulate an expensive lookup
-            Thread.Sleep(500);
+            await Task.Delay(500, cancellationToken);
 
             if (_productPrices.TryGetValue(productName, out var price))
                 return price;

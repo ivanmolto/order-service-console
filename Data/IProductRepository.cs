@@ -2,6 +2,6 @@ namespace LegacyOrderService.Data
 {
     public interface IProductRepository
     {
-        decimal GetPrice(string productName);
+        Task<decimal> GetPriceAsync(string productName, CancellationToken cancellationToken = default);
     }
 }

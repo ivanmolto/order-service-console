@@ -37,7 +37,7 @@ namespace LegacyOrderService
             Console.WriteLine("Welcome to Order Processor!");
 
             string name = GetRequiredInput("Enter customer name:");
-            var (product, price) = GetProductWithPrice(productRepo);
+            var (product, price) = await GetProductWithPriceAsync(productRepo);
             int qty = GetPositiveInteger("Enter quantity:");
 
             Console.WriteLine("Processing order...");
@@ -95,14 +95,14 @@ namespace LegacyOrderService
             }
         }
 
-        static (string product, decimal price) GetProductWithPrice(IProductRepository repo)
+        static async Task<(string product, decimal price)> GetProductWithPriceAsync(IProductRepository repo)
         {
             while (true)
             {
                 string product = GetRequiredInput("Enter product name:");
                 try
                 {
-                    decimal price = repo.GetPrice(product);
+                    decimal price = await repo.GetPriceAsync(product);
                     return (product, price);
                 }
                 catch (KeyNotFoundException ex)
