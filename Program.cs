@@ -8,7 +8,7 @@ namespace LegacyOrderService
 {
     static class Program
     {
-        static void Main()
+        static async Task Main()
         {
             // Build configuration
             var configuration = new ConfigurationBuilder()
@@ -25,7 +25,7 @@ namespace LegacyOrderService
 
             services.AddSingleton<IProductRepository, ProductRepository>();
             services.AddSingleton<IOrderRepository, OrderRepository>();
-            using var serviceProvider = services.BuildServiceProvider();
+            await using var serviceProvider = services.BuildServiceProvider();
 
             // Resolve dependencies
             var productRepo = serviceProvider.GetRequiredService<IProductRepository>();
@@ -37,7 +37,7 @@ namespace LegacyOrderService
             Console.WriteLine("Welcome to Order Processor!");
 
             string name = GetRequiredInput("Enter customer name:");
-            var (product, price) = GetProductWithPrice(productRepo);
+            var (product, price) = await GetProductWithPriceAsync(productRepo);
             int qty = GetPositiveInteger("Enter quantity:");
 
             Console.WriteLine("Processing order...");
@@ -57,7 +57,7 @@ namespace LegacyOrderService
             Console.WriteLine("Total: $" + order.Total);
 
             Console.WriteLine("Saving order to database...");
-            orderRepo.Save(order);
+            await orderRepo.SaveAsync(order);
             Console.WriteLine("Done.");
         }
 
@@ -95,14 +95,14 @@ namespace LegacyOrderService
             }
         }
 
-        static (string product, decimal price) GetProductWithPrice(IProductRepository repo)
+        static async Task<(string product, decimal price)> GetProductWithPriceAsync(IProductRepository repo)
         {
             while (true)
             {
                 string product = GetRequiredInput("Enter product name:");
                 try
                 {
-                    decimal price = repo.GetPrice(product);
+                    decimal price = await repo.GetPriceAsync(product);
                     return (product, price);
                 }
                 catch (KeyNotFoundException ex)
