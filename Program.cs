@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using LegacyOrderService.Models;
 using LegacyOrderService.Data;
 using LegacyOrderService.Configuration;
@@ -18,6 +19,13 @@ namespace LegacyOrderService
 
             // Configure dependency injection
             var services = new ServiceCollection();
+
+            // Configure logging
+            services.AddLogging(builder =>
+            {
+                builder.AddConfiguration(configuration.GetSection("Logging"));
+                builder.AddConsole();
+            });
 
             // Bind configuration sections to strongly-typed options
             services.Configure<DatabaseSettings>(configuration.GetSection(DatabaseSettings.SectionName));
